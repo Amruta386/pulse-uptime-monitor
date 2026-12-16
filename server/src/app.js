@@ -12,7 +12,9 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-// Routes will be mounted here later
+const authRoutes = require('./routes/authRoutes');
+
+app.use('/api/auth', authRoutes);
 
 // Central error handler (must be last)
 app.use((err, req, res, next) => {
