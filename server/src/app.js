@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
-
+const auth = require('./middleware/auth');
 const app = express();
 
 app.use(helmet());
@@ -10,6 +10,9 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+app.get('/api/me', auth, (req, res) => {
+  res.json({ userId: req.userId });
 });
 
 const authRoutes = require('./routes/authRoutes');
